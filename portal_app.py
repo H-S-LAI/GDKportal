@@ -4,7 +4,7 @@ st.set_page_config(page_title="固定客管理平台", layout="centered")
 
 st.markdown("""
 <style>
-.portal-title { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.portal-title { font-size: 32px; font-weight: 500; margin-bottom: 4px; }
 .portal-sub   { font-size: 13px; color: #888; margin-bottom: 2rem; }
 .card-grid    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .card {
