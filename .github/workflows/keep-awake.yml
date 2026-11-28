@@ -1,0 +1,27 @@
+# 定時喚醒 Streamlit 網站（免費版一段時間沒人用就會睡著）
+name: keep-awake
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # 每 6 小時一次（UTC）
+  workflow_dispatch:         # 也可以在 GitHub 的 Actions 頁面手動按執行
+
+permissions:
+  actions: write             # 用來「重新啟用」本排程，避免 GitHub 60 天沒動靜就自動停用
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python .github/scripts/wake.py
+      # GitHub 會停用 60 天沒有新 commit 的公開 repo 排程；每次執行時重新啟用一次即可避免
+      - name: keep schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable keep-awake.yml --repo ${{ github.repository }}
